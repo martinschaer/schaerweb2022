@@ -23,9 +23,8 @@ const lastmod = new Map(
 
 // https://astro.build/config
 export default defineConfig({
-    // The www host is the one CloudFront serves; the apex only redirects to it,
-    // so canonical URLs have to name www.
-    site: "https://www.schaerweb.com",
+    // The bare domain is canonical; www should redirect to it.
+    site: "https://schaerweb.com",
     trailingSlash: "always",
     integrations: [
         sitemap({
