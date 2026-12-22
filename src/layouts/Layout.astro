@@ -1,7 +1,7 @@
 ---
-import BaseHead from "../components/BaseHead.astro";
-import Footer from "../components/Footer.astro";
-import Nav from "../components/Nav.astro";
+// Layout for standalone markdown pages (see pages/about.md).
+import Page from "./Page.astro";
+import { person } from "../lib/jsonld";
 
 interface Props {
     frontmatter: Record<string, unknown>;
@@ -12,27 +12,9 @@ const title: string = frontmatter.title?.toString() ?? "Untitled";
 const description: string = frontmatter.description?.toString() ?? "";
 ---
 
-<html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width" />
-        <BaseHead title={title} description={description} />
-    </head>
-    <body>
-        <Nav />
-        <div class="container">
-            <h1>{title}</h1>
-            <article>
-                <slot />
-                <!-- your content is injected here -->
-            </article>
-        </div>
-        <Footer />
-    </body>
-</html>
-
-<style>
-    .container {
-        padding-top: 3em;
-    }
-</style>
+<Page title={title} description={description} jsonLd={[person(Astro.site!)]}>
+    <h1>{title}</h1>
+    <article>
+        <slot />
+    </article>
+</Page>

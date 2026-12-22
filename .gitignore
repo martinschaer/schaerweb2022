@@ -29,3 +29,13 @@ db/profanity.surql
 
 # surreal sql REPL history
 history.txt
+
+# wrangler local state
+.wrangler/
+
+worker-configuration.d.ts
+
+.dev.vars*
+!.dev.vars.example
+!.env.example
+.cloudflare/

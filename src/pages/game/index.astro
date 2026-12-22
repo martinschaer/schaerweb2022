@@ -1,0 +1,45 @@
+---
+import BaseHead from "../../components/BaseHead.astro";
+import Nav from "../../components/Nav.astro";
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <BaseHead
+            title="Racing game | Martin Schaer"
+            description="A top-down 3D racing game in the browser, with several circuits, gamepad support, ghost laps and a leaderboard."
+        />
+    </head>
+    <body>
+        <div id="app"></div>
+        <Nav />
+        <h1 class="visually-hidden">Racing game</h1>
+    </body>
+</html>
+
+<script>
+    import "../../game/game.component";
+    import decomp from "poly-decomp";
+    window.decomp = decomp;
+    const app = document.querySelector("#app");
+    if (app) app.appendChild(document.createElement("schaerweb-game"));
+</script>
+
+<style>
+    #app {
+        position: absolute;
+        width: 100vw;
+        height: 100vh;
+        top: 0;
+        left: 0;
+    }
+    .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+</style>

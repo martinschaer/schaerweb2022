@@ -1,0 +1,28 @@
+---
+import type { ComponentProps } from "astro/types";
+import BaseHead from "../components/BaseHead.astro";
+import Nav from "../components/Nav.astro";
+
+type Props = ComponentProps<typeof BaseHead>;
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <BaseHead {...Astro.props} />
+    </head>
+    <body>
+        <Nav />
+        <main class="container">
+            <slot />
+        </main>
+    </body>
+</html>
+
+<style>
+    .container {
+        padding: 3em 0 4em;
+        margin: 0 auto;
+        width: calc(100% - 2em);
+    }
+</style>

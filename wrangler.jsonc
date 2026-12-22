@@ -1,0 +1,13 @@
+{
+    "$schema": "./node_modules/wrangler/config-schema.json",
+    "name": "schaerweb",
+    "compatibility_date": "2026-12-22",
+    // Static files only: no `main` script.
+    "assets": {
+        "directory": "./dist",
+        // Serve dist/404.html with status 404 for unknown paths.
+        "not_found_handling": "404-page",
+        // Matches `trailingSlash: "always"` in astro.config.mjs.
+        "html_handling": "force-trailing-slash",
+    },
+}
