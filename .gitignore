@@ -29,3 +29,6 @@ db/profanity.surql
 
 # surreal sql REPL history
 history.txt
+
+# wrangler local state
+.wrangler/

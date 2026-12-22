@@ -20,6 +20,7 @@
   "devDependencies": {
     "@types/bun": "^1.4.2",
     "@types/matter-js": "^0.19.8",
-    "@types/three": "^0.185.4"
+    "@types/three": "^0.185.4",
+    "wrangler": "^4.177.0"
   }
 }
