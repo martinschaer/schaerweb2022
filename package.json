@@ -9,6 +9,8 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.8",
     "astro": "7.2.2",
     "matter-js": "^0.20.0",
     "poly-decomp": "^0.3.0",

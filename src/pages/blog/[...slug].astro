@@ -1,0 +1,118 @@
+---
+import { render } from "astro:content";
+import Page from "../../layouts/Page.astro";
+import { SITE_TITLE } from "../../consts";
+import { person } from "../../lib/jsonld";
+import { formatDate, getPosts, type Post } from "../../lib/posts";
+
+export async function getStaticPaths() {
+    return (await getPosts()).map((post) => ({
+        params: { slug: post.id },
+        props: { post },
+    }));
+}
+
+interface Props {
+    post: Post;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, tags, image, imageAlt } =
+    post.data;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
+
+const site = Astro.site!;
+const url = new URL(Astro.url.pathname, site).href;
+const modified = updatedDate ?? pubDate;
+const jsonLd = [
+    {
+        "@type": "BlogPosting",
+        "@id": `${url}#post`,
+        mainEntityOfPage: url,
+        url,
+        headline: title,
+        description,
+        datePublished: pubDate.toISOString(),
+        dateModified: modified.toISOString(),
+        inLanguage: "en",
+        keywords: tags,
+        image: new URL(image?.src ?? "/og.jpg", site).href,
+        author: { "@id": person(site)["@id"] },
+        publisher: { "@id": person(site)["@id"] },
+    },
+    person(site),
+    {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+            ["Home", "/"],
+            ["Blog", "/blog/"],
+            [title, Astro.url.pathname],
+        ].map(([name, path], i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name,
+            item: new URL(path, site).href,
+        })),
+    },
+];
+---
+
+<Page
+    title={`${title} | ${SITE_TITLE}`}
+    description={description}
+    image={image}
+    imageAlt={imageAlt}
+    article={{ published: pubDate, modified, tags }}
+    jsonLd={jsonLd}
+>
+    <article>
+        <header>
+            <h1>{title}</h1>
+            <p class="meta">
+                By <a href="/about/" rel="author">{SITE_TITLE}</a> ·{" "}
+                <time datetime={pubDate.toISOString()}
+                    >{formatDate(pubDate)}</time
+                >
+                {
+                    updatedDate && (
+                        <>
+                            {" "}
+                            · Updated{" "}
+                            <time datetime={updatedDate.toISOString()}>
+                                {formatDate(updatedDate)}
+                            </time>
+                        </>
+                    )
+                }
+            </p>
+            {tags.length > 0 && <p class="meta">{tags.join(" · ")}</p>}
+        </header>
+        {
+            toc.length > 2 && (
+                <nav aria-label="Table of contents">
+                    <ul>
+                        {toc.map((h) => (
+                            <li>
+                                <a href={`#${h.slug}`}>{h.text}</a>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+            )
+        }
+        <Content />
+    </article>
+    <p><a href="/blog/">All posts</a></p>
+</Page>
+
+<style>
+    .meta {
+        opacity: 0.75;
+        margin: 0.25em 0;
+    }
+    article :global(img) {
+        max-width: 100%;
+        height: auto;
+    }
+</style>

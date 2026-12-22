@@ -41,3 +41,26 @@ body {
 a {
     color: var(--accent-color);
 }
+
+.container {
+    overflow-wrap: break-word;
+}
+
+/* Shiki emits both themes as CSS variables; pick by colour scheme. */
+.astro-code,
+.astro-code span {
+    color: var(--shiki-dark);
+    background-color: var(--shiki-dark-bg);
+}
+.astro-code {
+    padding: 1em;
+    border-radius: 6px;
+    overflow-x: auto;
+}
+@media (prefers-color-scheme: light) {
+    .astro-code,
+    .astro-code span {
+        color: var(--shiki-light);
+        background-color: var(--shiki-light-bg);
+    }
+}

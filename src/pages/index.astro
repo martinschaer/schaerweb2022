@@ -1,8 +1,42 @@
 ---
-import Home from "../layouts/Home.astro";
+import Page from "../layouts/Page.astro";
+import PostList from "../components/PostList.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+import { person } from "../lib/jsonld";
+import { getPosts } from "../lib/posts";
+
+const posts = (await getPosts()).slice(0, 5);
+const site = Astro.site!;
 ---
 
-<Home
-    title="Martin Schaer: AI, creative, racing"
-    description="Martin Schaer personal website"
-/>
+<Page
+    title="Martin Schaer: applied AI, generative AI and agent memory"
+    description={SITE_DESCRIPTION}
+    jsonLd={[
+        {
+            "@type": "WebSite",
+            "@id": new URL("/#website", site).href,
+            url: site.href,
+            name: SITE_TITLE,
+            description: SITE_DESCRIPTION,
+            publisher: { "@id": person(site)["@id"] },
+        },
+        person(site),
+    ]}
+>
+    <h1>Martin Schaer</h1>
+    <p>
+        I'm a creative software engineer, working on context layers, agent
+        memory, and AI collaboration.
+    </p>
+    {
+        posts.length > 0 && (
+            <section>
+                <h2>Latest posts</h2>
+                <PostList posts={posts} heading="h3" />
+                <a href="/blog/">All posts</a>
+            </section>
+        )
+    }
+    <p>Looking for the racing game? <a href="/game/">Drive a few laps</a>.</p>
+</Page>

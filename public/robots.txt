@@ -1,0 +1,5 @@
+# Search and AI crawlers are all welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.schaerweb.com/sitemap-index.xml

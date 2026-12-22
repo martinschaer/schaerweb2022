@@ -13,6 +13,29 @@ All commands are run from the root of the project, from a terminal:
 | `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `bun astro -- --help` | Get help using the Astro CLI                     |
 
+## Blog
+
+Add a markdown file to `src/content/blog/`. The file name becomes the URL:
+`my-post.md` is served at `/blog/my-post/`.
+
+```yaml
+---
+title: "Post title"
+description: "One or two sentences, up to 200 characters."
+pubDate: 2026-12-22
+updatedDate: 2027-01-05 # optional
+tags: ["agents", "memory"]
+draft: true # visible in `bun dev` only
+image: ./cover.png # optional social image, ideally 1200x630
+imageAlt: "What the image shows" # optional
+---
+```
+
+Code fences tagged `surql` are highlighted here and on GitHub.
+
+The sitemap, `rss.xml`, `llms.txt` and structured data are generated from the
+posts at build time. `writing-guide.md` is a sample draft.
+
 ## Leaderboard
 
 Lap times and their ghost recordings go to a public SurrealDB instance. The site
