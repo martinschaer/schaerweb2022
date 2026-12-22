@@ -9,7 +9,7 @@ build:
 
 # Publishes to production from whichever branch is checked out.
 deploy: build
-    bunx wrangler deploy
+    bun run deploy
 
 invalidate-cache DIST_ID +PATHS:
     aws cloudfront create-invalidation --distribution-id {{DIST_ID}} --paths "{{PATHS}}"
