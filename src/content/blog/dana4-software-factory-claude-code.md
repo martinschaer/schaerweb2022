@@ -45,7 +45,10 @@ You step in where your judgement matters:
 Here is how to build a small one with a Dana4 board and Claude Code running on your
 machine.
 
-[Have you run this loop yourself? Say what happened, or say you haven't built it yet.]
+I use this setup on [Almara](/blog/almara-software-factory/), where I built the Tide game
+fully with Dana4 and Claude. I built the features before it with Dana4 too, while
+improving the Dana4 SDK along the way. (Almara's loop is a variation of the one below: it
+works one ticket at a time.)
 
 ## What are the parts of the factory?
 
@@ -103,6 +106,13 @@ The **Done when** line matters: it is how the agent knows when to stop.
 
 The board the agent reads (`dana4 board`) leaves out `todo` tickets with an open
 blocker. On a new feature, only the spec shows up.
+
+You still see every ticket on the board in Dana4, with the ones it is waiting for:
+
+![A Dana4 board with nine tickets in the Todo column, five of them marked "blocked by" other ticket numbers](./dana4-board.png)
+
+This is the Almara board with the tickets for the Tide game. Of the nine tickets in `todo`,
+the agent would only be offered the four with no blockers: #68, #69, #70 and #74.
 
 A blocker stays open until it is `done` or `canceled`. A ticket in `in_review` still
 blocks, so nothing is built on top of work that hasn't been merged.

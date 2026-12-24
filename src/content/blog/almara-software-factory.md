@@ -66,14 +66,15 @@ this loop runs one task at a time.
 
 ## Where does Dana4 fit?
 
-This is the newest part. The loop started from a checklist in `docs/plan.md`, with a
-few items mirrored as Dana4 tickets. I'm now moving that queue to the board, and no
-merged PR has come out of the new version yet.
+Dana4 holds the queue. The loop started from a checklist in `docs/plan.md`, with a few
+items mirrored as Dana4 tickets, and I improved the Dana4 SDK while building those first
+features. Then I moved the queue to the board, and built the Tide game fully with Dana4
+and Claude.
 
-In the new version, each Almara ticket has a title starting with `[almara]`, a
+Each Almara ticket has a title starting with `[almara]`, a
 description with a "Done when:" line, and blockers where it really needs them.
 
-`[Screenshot: the Dana4 kanban board with the Almara tickets]`
+![The Dana4 board with the Almara tickets: two in Backlog, nine in Todo, and none in progress or in review](./dana4-board.png)
 
 The columns mean something to the loop:
 
