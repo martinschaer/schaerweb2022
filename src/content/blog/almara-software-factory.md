@@ -4,6 +4,8 @@ description: "How I'm building Almara with Claude Code: specs in the repo, three
 pubDate: 2026-12-24
 tags: ["almara", "dana4", "claude-code", "agents", "surrealdb"]
 draft: false
+image: ./almara-cover.jpg
+imageAlt: "Almara's habits screen, with a week of check-ins"
 ---
 
 I'm building Almara, "a retreat that fits in your pocket", with a small software

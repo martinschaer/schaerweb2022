@@ -4,6 +4,8 @@ description: "Green Martini Studio keeps an artist's songs, versions and playlis
 pubDate: 2026-12-24
 tags: ["music", "green-martini", "green-martini-studio"]
 draft: false
+image: ./push-to-main-cover.jpg
+imageAlt: "Cover of the album Push to main: green dot-matrix letters on black"
 ---
 
 [Green Martini Studio](https://greenmartinimusic.com) is an app I built for music

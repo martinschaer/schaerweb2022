@@ -4,6 +4,8 @@ description: "What a software factory is, and how to build a small one with Clau
 pubDate: 2026-12-24
 tags: ["dana4", "claude-code", "agents"]
 draft: false
+image: ./dana4-board-cover.jpg
+imageAlt: "A Dana4 kanban board with Almara tickets, some marked as blocked by others"
 ---
 
 A software factory is a setup where you describe the work as tickets, and agents take

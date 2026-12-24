@@ -4,6 +4,8 @@ description: "How I made two albums with gen AI, one Latin pop and one synth-pop
 pubDate: 2026-12-24
 tags: ["music", "green-martini", "gen-ai", "suno"]
 draft: false
+image: ./green-martini-cover.jpg
+imageAlt: "Cover of the album Green Martini: a person seen from behind on a beach at sunset, holding a green martini"
 ---
 
 I made two albums with AI this year, under the artist name Green Martini. I wanted to

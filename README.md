@@ -26,7 +26,7 @@ pubDate: 2026-12-22
 updatedDate: 2027-01-05 # optional
 tags: ["agents", "memory"]
 draft: true # visible in `bun dev` only
-image: ./cover.png # optional social image, ideally 1200x630
+image: ./cover.png # optional cover, also used for shared links; 1200x630
 imageAlt: "What the image shows" # optional
 ---
 ```
