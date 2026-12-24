@@ -31,6 +31,10 @@ imageAlt: "What the image shows" # optional
 ---
 ```
 
+Post lists show a topic with its own colour and icon, picked from the post's
+tags. The mapping is in `src/lib/topics.ts`, and the colours are in
+`src/styles/global.css`. Posts with no matching tag show as "Notes".
+
 Code fences tagged `surql` are highlighted here and on GitHub.
 
 The sitemap, `rss.xml`, `llms.txt` and structured data are generated from the

@@ -1,27 +1,108 @@
-<nav class="nav" aria-label="Main">
-    <a href="/">Home</a>
-    <a href="/blog/">Blog</a>
-    <a href="/game/">Game</a>
-    <a href="/about/">About</a>
+---
+import { SITE_TITLE } from "../consts";
+
+interface Props {
+    /** For the game: full width, and dark in both colour schemes. */
+    overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
+const path = Astro.url.pathname;
+const links = [
+    { href: "/blog/", label: "Blog" },
+    { href: "/game/", label: "Game" },
+    { href: "/about/", label: "About" },
+];
+
+/** "page" on the page itself, "true" on pages inside the section. */
+const current = (href: string) =>
+    path === href ? "page" : path.startsWith(href) ? "true" : undefined;
+---
+
+<nav class:list={["nav", { overlay }]} aria-label="Main">
+    <div class="inner">
+        <a
+            class="home"
+            href="/"
+            aria-label={`${SITE_TITLE}, home`}
+            aria-current={path === "/" ? "page" : undefined}
+        >
+            <img src="/favicon.svg" alt="" width="28" height="28" />
+            <span>{SITE_TITLE}</span>
+        </a>
+        {
+            links.map(({ href, label }) => (
+                <a class="link" href={href} aria-current={current(href)}>
+                    {label}
+                </a>
+            ))
+        }
+    </div>
 </nav>
 
 <style>
     .nav {
         position: fixed;
-        width: 100%;
-        box-sizing: border-box;
-        top: 0;
-        left: 0;
+        inset: 0 0 auto;
         z-index: 100;
-        display: flex;
-        gap: 1em;
-        padding: 0.5em 1em;
-        backdrop-filter: blur(2px);
-        background-color: rgba(17, 25, 23, 0.9);
-        box-shadow: 0 0 4px 0px rgba(0, 0, 0, 0.5);
+        border-bottom: 1px solid var(--line-color);
+        background-color: color-mix(
+            in srgb,
+            var(--bg-color) 85%,
+            transparent
+        );
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        font-size: 0.9375rem;
     }
-    /* The bar is dark in both colour schemes, so its links are too. */
+    .overlay {
+        --bg-color: var(--color-dark);
+        --text-color: var(--color-light);
+        --accent-color: var(--color-neon-blue-green);
+        --muted-color: #a3adaa;
+        --line-color: rgba(255, 255, 255, 0.12);
+    }
+    /* Lines up with `.container`. The game's panel starts 3rem down. */
+    .inner {
+        display: flex;
+        gap: 1.25rem;
+        box-sizing: border-box;
+        height: calc(3rem - 1px);
+        width: calc(100% - 2em);
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    .overlay .inner {
+        max-width: none;
+    }
     a {
-        color: var(--color-neon-blue-green);
+        display: flex;
+        align-items: center;
+        color: var(--muted-color);
+        text-decoration: none;
+        transition: color 0.15s;
+    }
+    a:hover,
+    a[aria-current] {
+        color: var(--text-color);
+    }
+    .home {
+        gap: 0.625rem;
+        margin-right: auto;
+        color: var(--text-color);
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    .home img {
+        display: block;
+    }
+    /* The current section's line sits on the bar's bottom border. */
+    .link[aria-current] {
+        box-shadow: inset 0 -2px var(--accent-color);
+    }
+    @media (max-width: 350px) {
+        .home span {
+            display: none;
+        }
     }
 </style>

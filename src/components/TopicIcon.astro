@@ -1,0 +1,36 @@
+---
+import type { Topic } from "../lib/topics";
+
+interface Props {
+    topic: Topic;
+}
+
+const { topic } = Astro.props;
+---
+
+{/* Sized by `--tile`, coloured by `--topic`; both come from the parent. */}
+<span class="tile" aria-hidden="true">
+    <svg viewBox="0 0 24 24" set:html={topic.icon} />
+</span>
+
+<style>
+    .tile {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: var(--tile);
+        height: var(--tile);
+        border-radius: 25%;
+        color: var(--topic);
+        background-color: color-mix(in srgb, var(--topic) 14%, transparent);
+        transition: background-color 0.15s;
+    }
+    svg {
+        width: 50%;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+</style>

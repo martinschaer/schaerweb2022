@@ -18,12 +18,27 @@
     --bg-color: var(--color-dark);
     --text-color: var(--color-light);
     --accent-color: var(--color-neon-blue-green);
+    --muted-color: #a3adaa;
+    --line-color: rgba(255, 255, 255, 0.12);
+
+    /* One colour per topic in lib/topics.ts. */
+    --topic-music: #ff8fab;
+    --topic-agents: #00f5e6;
+    --topic-data: #b9a3ff;
+    --topic-notes: #f5c451;
 }
 @media (prefers-color-scheme: light) {
     :root {
         --bg-color: var(--color-light);
         --text-color: var(--color-dark);
         --accent-color: var(--color-skobeloff);
+        --muted-color: #55605d;
+        --line-color: rgba(17, 25, 23, 0.14);
+
+        --topic-music: #b4234f;
+        --topic-agents: #00736c;
+        --topic-data: #6340c4;
+        --topic-notes: #855600;
     }
 }
 
