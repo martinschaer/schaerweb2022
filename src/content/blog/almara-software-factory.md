@@ -3,14 +3,14 @@ title: "Building Almara in a software factory: Dana4, skills and loops"
 description: "How I'm building Almara with Claude Code: specs in the repo, three skills, a loop with a merge gate, and a Dana4 board for tickets."
 pubDate: 2026-12-24
 tags: ["almara", "dana4", "claude-code", "agents", "surrealdb"]
-draft: true
+draft: false
 ---
 
 I'm building Almara, "a retreat that fits in your pocket", with a small software
 factory: Claude Code agents that pick up work, open pull requests, review them and
 merge them in a loop, and stop when they need me. A dream journal, a habit stack, an
-everyday journal and the first daily game are built. The first commit was on
-28 November 2026, and by 24 December the repo had 187 merged PRs (151 of them from
+everyday journal and two daily games (Threshold, a memory game, and Tide) are built. The
+first commit was on 28 November 2026, and by 24 December the repo had 187 merged PRs (151 of them from
 `claude/` branches, the prefix the loop uses).
 
 I described the idea in
@@ -66,13 +66,12 @@ this loop runs one task at a time.
 
 ## Where does Dana4 fit?
 
-Dana4 holds the queue. The loop started from a checklist in `docs/plan.md`, with a few
-items mirrored as Dana4 tickets, and I improved the Dana4 SDK while building those first
-features. Then I moved the queue to the board, and built the Tide game fully with Dana4
-and Claude.
+Dana4 holds the queue. I built both games with Dana4 tickets and plans in markdown files,
+first Threshold and then Tide. That is also how I improved the part of the Dana4 SDK that
+works with the kanban board, up to its current release.
 
-Each Almara ticket has a title starting with `[almara]`, a
-description with a "Done when:" line, and blockers where it really needs them.
+Each Almara ticket has a title starting with `[almara]`, a description with a "Done when:"
+line, and blockers where it really needs them. Most of these are for Tide:
 
 ![The Dana4 board with the Almara tickets: two in Backlog, nine in Todo, and none in progress or in review](./dana4-board.png)
 

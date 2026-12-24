@@ -3,7 +3,7 @@ title: "Green Martini and Push to main: two albums I made with AI"
 description: "How I made two albums with gen AI, one Latin pop and one synth-pop about building software, and what I think AI-generated music is good for."
 pubDate: 2026-12-24
 tags: ["music", "green-martini", "gen-ai", "suno"]
-draft: true
+draft: false
 ---
 
 I made two albums with AI this year, under the artist name Green Martini. I wanted to

@@ -3,7 +3,7 @@ title: "Green Martini Studio: an app for music artists to manage demos and get f
 description: "Green Martini Studio keeps an artist's songs, versions and playlists in one place, and collects feedback from listeners who don't need an account."
 pubDate: 2026-12-24
 tags: ["music", "green-martini", "green-martini-studio"]
-draft: true
+draft: false
 ---
 
 [Green Martini Studio](https://greenmartinimusic.com) is an app I built for music

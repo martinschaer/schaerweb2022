@@ -1,9 +1,9 @@
 ---
 title: "A software factory with Claude Code and a Dana4 board"
 description: "What a software factory is, and how to build a small one with Claude Code agents working tickets with blockers on a Dana4 board."
-pubDate: 2026-12-22
+pubDate: 2026-12-24
 tags: ["dana4", "claude-code", "agents"]
-draft: true
+draft: false
 ---
 
 A software factory is a setup where you describe the work as tickets, and agents take
