@@ -24,6 +24,7 @@
     /* One colour per topic in lib/topics.ts. */
     --topic-music: #ff8fab;
     --topic-agents: #00f5e6;
+    --topic-making: #8ee06b;
     --topic-data: #b9a3ff;
     --topic-notes: #f5c451;
 }
@@ -37,6 +38,7 @@
 
         --topic-music: #b4234f;
         --topic-agents: #00736c;
+        --topic-making: #2f7320;
         --topic-data: #6340c4;
         --topic-notes: #855600;
     }

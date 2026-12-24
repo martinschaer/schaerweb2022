@@ -18,6 +18,12 @@ const TOPICS: Topic[] = [
         icon: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
     },
     {
+        id: "making",
+        label: "3D printing",
+        tags: ["3d-printing", "openscad"],
+        icon: '<path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z"/><path d="M3.5 7.25L12 12l8.5-4.75M12 12v9.5"/>',
+    },
+    {
         id: "agents",
         label: "AI agents",
         tags: ["agents", "claude-code", "dana4"],
