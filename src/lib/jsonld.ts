@@ -6,5 +6,5 @@ export const person = (site: URL) => ({
     name: AUTHOR.name,
     jobTitle: AUTHOR.jobTitle,
     url: new URL("/about/", site).href,
-    sameAs: AUTHOR.sameAs,
+    sameAs: AUTHOR.profiles.map(({ url }) => url),
 });
