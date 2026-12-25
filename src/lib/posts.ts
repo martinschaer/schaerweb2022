@@ -22,3 +22,6 @@ export const formatDate = (date: Date) =>
         day: "numeric",
         timeZone: "UTC",
     });
+
+export const readingMinutes = (post: Post) =>
+    Math.max(1, Math.round((post.body ?? "").split(/\s+/).length / 220));

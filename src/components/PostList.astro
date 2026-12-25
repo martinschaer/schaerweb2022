@@ -1,44 +1,169 @@
 ---
+import { Image } from "astro:assets";
+import TopicIcon from "./TopicIcon.astro";
 import { formatDate, postPath, type Post } from "../lib/posts";
+import { getTopic } from "../lib/topics";
 
 interface Props {
     posts: Post[];
+    /** `h3` is for lists inside a section, and has smaller titles. */
     heading?: "h2" | "h3";
 }
 
 const { posts, heading: Heading = "h2" } = Astro.props;
+const items = posts.map((post) => ({ post, topic: getTopic(post) }));
 ---
 
-<ul>
+<ul class:list={["posts", { compact: Heading === "h3" }]}>
     {
-        posts.map((post) => (
-            <li>
-                <Heading>
-                    <a href={postPath(post)}>{post.data.title}</a>
-                </Heading>
-                <time datetime={post.data.pubDate.toISOString()}>
-                    {formatDate(post.data.pubDate)}
-                </time>
-                {post.data.draft && <strong> · draft</strong>}
-                <p>{post.data.description}</p>
+        items.map(({ post, topic }) => (
+            <li style={`--topic: var(--topic-${topic.id})`}>
+                {post.data.image ? (
+                    <Image
+                        class="cover"
+                        src={post.data.image}
+                        alt=""
+                        widths={[400, 700, 1200]}
+                        sizes="(max-width: 600px) 100vw, 200px"
+                    />
+                ) : (
+                    <div class="cover blank">
+                        <TopicIcon topic={topic} />
+                    </div>
+                )}
+                <div class="text">
+                    <p class="meta">
+                        <TopicIcon topic={topic} />
+                        <span class="topic">{topic.label}</span>
+                        <time datetime={post.data.pubDate.toISOString()}>
+                            {formatDate(post.data.pubDate)}
+                        </time>
+                        {post.data.draft && <span class="draft">Draft</span>}
+                    </p>
+                    <Heading class="title">
+                        <a href={postPath(post)}>{post.data.title}</a>
+                    </Heading>
+                    <p class="description">{post.data.description}</p>
+                </div>
             </li>
         ))
     }
 </ul>
 
 <style>
-    ul {
+    .posts {
+        --cover: 12.5rem;
+        --title: clamp(1.5rem, 4vw, 1.75rem);
         list-style: none;
+        margin: 0;
         padding: 0;
     }
+    .compact {
+        --cover: 10rem;
+        --title: clamp(1.25rem, 3vw, 1.375rem);
+    }
     li {
-        margin-bottom: 2em;
+        position: relative;
+        display: grid;
+        grid-template-columns: var(--cover) minmax(0, 1fr);
+        align-items: start;
+        gap: 1.5rem;
+        padding: 2rem 0;
+        border-top: 1px solid var(--line-color);
     }
-    li > :global(h2),
-    li > :global(h3) {
+    .compact li {
+        padding: 1.5rem 0;
+    }
+    .cover {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1200 / 630;
+        object-fit: cover;
+        border: 1px solid var(--line-color);
+        border-radius: 8px;
+    }
+    /* Posts without an image get their topic's icon as a cover. */
+    .blank {
+        --tile: 4rem;
+        display: grid;
+        place-items: center;
+        border: 0;
+        background-color: color-mix(in srgb, var(--topic) 14%, transparent);
+    }
+    .blank :global(.tile) {
+        background: none;
+    }
+    .meta {
+        --tile: 1.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0 0.625rem;
         margin: 0;
+        font-size: 0.875rem;
+        color: var(--muted-color);
     }
-    p {
-        margin: 0.25em 0 0;
+    .meta :global(svg) {
+        width: 65%;
+    }
+    .topic {
+        font-weight: 600;
+        color: var(--topic);
+    }
+    .draft {
+        font-style: italic;
+    }
+    .title {
+        margin: 0.25rem 0 0.5rem;
+        font-size: var(--title);
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+        text-wrap: balance;
+    }
+    .title a {
+        color: inherit;
+        text-decoration: none;
+    }
+    /* The whole row is the link's hit area. */
+    .title a::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+    li:hover .title a {
+        text-decoration: underline;
+        text-decoration-color: var(--topic);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.15em;
+    }
+    .title a:focus-visible {
+        outline: none;
+    }
+    .title a:focus-visible::after {
+        outline: 2px solid var(--topic);
+        outline-offset: 0.5rem;
+        border-radius: 6px;
+    }
+    .description {
+        margin: 0;
+        max-width: 60ch;
+        color: var(--muted-color);
+    }
+    /* On phones the cover goes on top, so titles get the full width. */
+    @media (max-width: 600px) {
+        li,
+        .compact li {
+            display: block;
+            padding: 1.5rem 0;
+        }
+        .cover {
+            margin-bottom: 1rem;
+        }
+        .blank {
+            display: none;
+        }
     }
 </style>

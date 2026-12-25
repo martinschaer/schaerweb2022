@@ -1,9 +1,18 @@
 ---
+import { Image } from "astro:assets";
 import { render } from "astro:content";
 import Page from "../../layouts/Page.astro";
+import PostList from "../../components/PostList.astro";
+import TopicIcon from "../../components/TopicIcon.astro";
 import { SITE_TITLE } from "../../consts";
 import { person } from "../../lib/jsonld";
-import { formatDate, getPosts, type Post } from "../../lib/posts";
+import {
+    formatDate,
+    getPosts,
+    readingMinutes,
+    type Post,
+} from "../../lib/posts";
+import { getTopic } from "../../lib/topics";
 
 export async function getStaticPaths() {
     return (await getPosts()).map((post) => ({
@@ -21,6 +30,15 @@ const { title, description, pubDate, updatedDate, tags, image, imageAlt } =
     post.data;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2);
+const topic = getTopic(post);
+
+// Same topic first, then the newest of the rest.
+const others = (await getPosts()).filter((other) => other.id !== post.id);
+const isRelated = (other: Post) => getTopic(other).id === topic.id;
+const more = [
+    ...others.filter(isRelated),
+    ...others.filter((other) => !isRelated(other)),
+].slice(0, 2);
 
 const site = Astro.site!;
 const url = new URL(Astro.url.pathname, site).href;
@@ -66,19 +84,25 @@ const jsonLd = [
     article={{ published: pubDate, modified, tags }}
     jsonLd={jsonLd}
 >
-    <article>
+    <article class="post" style={`--topic: var(--topic-${topic.id})`}>
         <header>
+            <div class="meta">
+                <TopicIcon topic={topic} />
+                <span class="topic">{topic.label}</span>
+                <time datetime={pubDate.toISOString()}>
+                    {formatDate(pubDate)}
+                </time>
+                <span>{readingMinutes(post)} min read</span>
+                {post.data.draft && <em>Draft</em>}
+            </div>
             <h1>{title}</h1>
-            <p class="meta">
-                By <a href="/about/" rel="author">{SITE_TITLE}</a> ·{" "}
-                <time datetime={pubDate.toISOString()}
-                    >{formatDate(pubDate)}</time
-                >
+            <p class="lede">{description}</p>
+            <p class="byline">
+                By <a href="/about/" rel="author">{SITE_TITLE}</a>
                 {
                     updatedDate && (
                         <>
-                            {" "}
-                            · Updated{" "}
+                            {" · Updated "}
                             <time datetime={updatedDate.toISOString()}>
                                 {formatDate(updatedDate)}
                             </time>
@@ -86,33 +110,267 @@ const jsonLd = [
                     )
                 }
             </p>
-            {tags.length > 0 && <p class="meta">{tags.join(" · ")}</p>}
+            {
+                image && (
+                    <Image
+                        class="cover"
+                        src={image}
+                        alt={imageAlt ?? ""}
+                        widths={[400, 700, 1200]}
+                        sizes="(max-width: 700px) 100vw, 672px"
+                        loading="eager"
+                        fetchpriority="high"
+                    />
+                )
+            }
         </header>
         {
             toc.length > 2 && (
-                <nav aria-label="Table of contents">
-                    <ul>
-                        {toc.map((h) => (
-                            <li>
-                                <a href={`#${h.slug}`}>{h.text}</a>
-                            </li>
-                        ))}
-                    </ul>
+                <nav class="toc" aria-label="Table of contents">
+                    <details>
+                        <summary>In this post</summary>
+                        <ul>
+                            {toc.map((h) => (
+                                <li>
+                                    <a href={`#${h.slug}`}>{h.text}</a>
+                                </li>
+                            ))}
+                        </ul>
+                    </details>
                 </nav>
             )
         }
-        <Content />
+        <div class="prose">
+            <Content />
+        </div>
+        {
+            tags.length > 0 && (
+                <p class="tags">
+                    <span>Tags:</span> {tags.join(", ")}
+                </p>
+            )
+        }
     </article>
-    <p><a href="/blog/">All posts</a></p>
+    <aside class="more" aria-label="More posts">
+        {
+            more.length > 0 && (
+                <>
+                    <h2>Keep reading</h2>
+                    <PostList posts={more} heading="h3" />
+                </>
+            )
+        }
+        <a href="/blog/">All posts</a>
+    </aside>
 </Page>
 
 <style>
-    .meta {
-        opacity: 0.75;
-        margin: 0.25em 0;
+    .post,
+    .more {
+        /* About 75 characters per line at the prose size. */
+        max-width: 42rem;
+        margin: 0 auto;
     }
-    article :global(img) {
+    .post {
+        position: relative;
+    }
+
+    header {
+        margin: 1.5rem 0 2.5rem;
+    }
+    .meta {
+        --tile: 2.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem 0.75rem;
+        font-size: 0.875rem;
+        color: var(--muted-color);
+    }
+    .topic {
+        font-weight: 600;
+        color: var(--topic);
+    }
+    h1 {
+        margin: 1rem 0;
+        font-size: clamp(2rem, 6vw, 3rem);
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+    }
+    .lede {
+        margin: 0 0 1rem;
+        font-size: 1.25rem;
+        color: var(--muted-color);
+    }
+    .byline,
+    .tags {
+        margin: 0;
+        font-size: 0.875rem;
+        color: var(--muted-color);
+    }
+    .cover {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        height: auto;
+        margin-top: 2rem;
+        border: 1px solid var(--line-color);
+        border-radius: 12px;
+    }
+    .post a {
+        color: var(--topic);
+    }
+
+    .toc {
+        margin-bottom: 2.5rem;
+        padding: 0.75rem 0;
+        border: solid var(--line-color);
+        border-width: 1px 0;
+        font-size: 0.9375rem;
+    }
+    .toc summary {
+        font-weight: 600;
+        cursor: pointer;
+    }
+    .toc ul {
+        margin: 0.75rem 0 0.25rem;
+        padding: 0;
+        list-style: none;
+    }
+    .toc li {
+        margin: 0.5rem 0;
+        line-height: 1.35;
+    }
+    .toc a {
+        color: var(--muted-color);
+        text-decoration: none;
+    }
+    .toc a:hover {
+        color: var(--topic);
+        text-decoration: underline;
+    }
+    /* With room beside the text, the contents stay open and in view. */
+    @supports selector(::details-content) {
+        @media (min-width: 1240px) {
+            .toc {
+                position: absolute;
+                top: 0;
+                left: calc(100% + 3rem);
+                width: 13rem;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+                border: 0;
+                font-size: 0.875rem;
+            }
+            .toc details {
+                position: sticky;
+                top: 4.5rem;
+                max-height: calc(100vh - 6rem);
+                overflow-y: auto;
+            }
+            .toc details::details-content {
+                content-visibility: visible;
+                block-size: auto;
+            }
+            .toc summary {
+                list-style: none;
+                pointer-events: none;
+            }
+            .toc summary::-webkit-details-marker {
+                display: none;
+            }
+        }
+    }
+
+    .prose {
+        font-size: 1.125rem;
+        line-height: 1.65;
+    }
+    .prose :global(:is(p, ul, ol, pre, table, blockquote)) {
+        margin: 0 0 1.25em;
+    }
+    .prose :global(:is(h2, h3)) {
+        /* Clears the fixed nav when jumping to a section. */
+        scroll-margin-top: 4.5rem;
+        margin: 2.25em 0 0.6em;
+        font-size: 1.625rem;
+        line-height: 1.25;
+        letter-spacing: -0.015em;
+        text-wrap: balance;
+    }
+    .prose :global(h3) {
+        margin-top: 1.75em;
+        font-size: 1.25rem;
+    }
+    .prose :global(:is(ul, ol)) {
+        padding-left: 1.4em;
+    }
+    .prose :global(li) {
+        margin: 0.4em 0;
+    }
+    .prose :global(li::marker) {
+        color: var(--topic);
+    }
+    .prose :global(a) {
+        color: var(--topic);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.15em;
+    }
+    .prose :global(a:hover) {
+        text-decoration-thickness: 2px;
+    }
+    .prose :global(img) {
+        display: block;
         max-width: 100%;
         height: auto;
+        margin: 2rem auto;
+        border-radius: 12px;
+    }
+    .prose :global(code) {
+        font-size: 0.875em;
+    }
+    .prose :global(:not(pre) > code) {
+        padding: 0.15em 0.35em;
+        border-radius: 4px;
+        background-color: color-mix(in srgb, currentColor 10%, transparent);
+    }
+    .prose :global(pre) {
+        border: 1px solid var(--line-color);
+        font-size: 0.875rem;
+        line-height: 1.55;
+    }
+    .prose :global(pre code) {
+        font-size: inherit;
+    }
+    .prose :global(blockquote) {
+        padding-left: 1.25rem;
+        border-left: 3px solid var(--topic);
+        color: var(--muted-color);
+    }
+    .prose :global(table) {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 1rem;
+        line-height: 1.45;
+    }
+    .prose :global(:is(th, td)) {
+        padding: 0.6rem 1rem 0.6rem 0;
+        border-bottom: 1px solid var(--line-color);
+        text-align: left;
+        vertical-align: top;
+    }
+
+    .tags {
+        margin-top: 2.5rem;
+    }
+    .more {
+        margin-top: 4rem;
+    }
+    .more h2 {
+        margin: 0 0 1rem;
+        font-size: 1.625rem;
+        letter-spacing: -0.015em;
     }
 </style>

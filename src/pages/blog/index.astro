@@ -30,8 +30,26 @@ const site = Astro.site!;
         person(site),
     ]}
 >
-    <h1>Blog</h1>
-    <p>{BLOG_DESCRIPTION}</p>
-    <p><a href="/rss.xml">RSS feed</a></p>
+    <header>
+        <h1>Blog</h1>
+        <p>{BLOG_DESCRIPTION} <a href="/rss.xml">RSS feed</a></p>
+    </header>
     {posts.length > 0 ? <PostList posts={posts} /> : <p>No posts yet.</p>}
 </Page>
+
+<style>
+    header {
+        margin: 1.5rem 0 2.5rem;
+    }
+    h1 {
+        margin: 0 0 0.5rem;
+        font-size: clamp(2.5rem, 8vw, 3.5rem);
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+    }
+    header p {
+        margin: 0;
+        max-width: 60ch;
+        color: var(--muted-color);
+    }
+</style>

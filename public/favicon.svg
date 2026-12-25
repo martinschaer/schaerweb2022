@@ -1,27 +1,13 @@
-<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <style>
-        @media (prefers-color-scheme: dark) {
-            .a { fill:#ccc }
-        }
-    </style>
-
-    <circle cx="2" cy="2" r="2" fill="black" class="a" />
-    <!-- <circle cx="6" cy="2" r="2" fill="black" class="a" /> -->
-    <circle cx="10" cy="2" r="2" fill="black" class="a" />
-    <!-- <circle cx="14" cy="2" r="2" fill="black" class="a" /> -->
-
-    <!-- <circle cx="2" cy="6" r="2" fill="black" class="a" /> -->
-    <circle cx="6" cy="6" r="2" fill="black" class="a" />
-    <!-- <circle cx="10" cy="6" r="2" fill="black" class="a" /> -->
-    <circle cx="14" cy="6" r="2" fill="black" class="a" />
-
-    <circle cx="2" cy="10" r="2" fill="black" class="a" />
-    <!-- <circle cx="6" cy="10" r="2" fill="black" class="a" /> -->
-    <circle cx="10" cy="10" r="2" fill="black" class="a" />
-    <!-- <circle cx="14" cy="10" r="2" fill="black" class="a" /> -->
-
-    <!-- <circle cx="2" cy="14" r="2" fill="black" class="a" /> -->
-    <circle cx="6" cy="14" r="2" fill="black" class="a" />
-    <!-- <circle cx="10" cy="14" r="2" fill="black" class="a" /> -->
-    <circle cx="14" cy="14" r="2" fill="black" class="a" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+    <!-- An S for Schaer, drawn as a chicane with a car leaving the last corner. -->
+    <rect width="32" height="32" rx="7" fill="#111917" />
+    <path
+        d="M16.5 8H12a4 4 0 0 0 0 8h8a4 4 0 0 1 0 8H8"
+        fill="none"
+        stroke="#00f5e6"
+        stroke-width="4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    />
+    <circle cx="24" cy="8" r="2.75" fill="#fff" />
 </svg>
