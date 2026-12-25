@@ -7,10 +7,10 @@ export const BLOG_DESCRIPTION =
 
 export const AUTHOR = {
     name: "Martin Schaer",
-    jobTitle: "Software Engineer",
-    sameAs: [
-        "https://www.linkedin.com/in/martinschaer/",
-        "https://github.com/martinschaer/",
-        "https://www.instagram.com/martinschaer/",
+    jobTitle: "AI Solutions Engineer",
+    profiles: [
+        { label: "LinkedIn", url: "https://www.linkedin.com/in/martinschaer/" },
+        { label: "GitHub", url: "https://github.com/martinschaer/" },
+        { label: "Instagram", url: "https://www.instagram.com/martinschaer/" },
     ],
 };

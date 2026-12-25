@@ -1,0 +1,302 @@
+---
+import { Image } from "astro:assets";
+import render from "../assets/render-white-f1.png";
+import { AUTHOR, SITE_TITLE } from "../consts";
+import Page from "../layouts/Page.astro";
+import { person } from "../lib/jsonld";
+
+const title = `About ${SITE_TITLE}`;
+const description =
+    "Martin Schaer is an AI solutions engineer at SurrealDB, and builds Dana4, Almara and Green Martini Studio on the side.";
+
+/** `topic` picks the `--topic-*` colour in global.css. */
+const projects = [
+    {
+        name: "Dana4",
+        topic: "agents",
+        text: "A workspace where people and AI agents share channels, documents and a ticket board. It's my evenings and weekends project.",
+        links: [
+            { label: "dana4.io", href: "https://dana4.io" },
+            {
+                label: "How I use it with Claude Code",
+                href: "/blog/dana4-software-factory-claude-code/",
+            },
+        ],
+    },
+    {
+        name: "Almara",
+        topic: "data",
+        text: "A retreat that fits in your pocket: a dream journal, a habit stack, an everyday journal and two daily games. Agents open most of the pull requests, and stop when they need me.",
+        links: [
+            {
+                label: "How it's built",
+                href: "/blog/almara-software-factory/",
+            },
+        ],
+    },
+    {
+        name: "Green Martini",
+        topic: "music",
+        text: "Two albums I made with AI (one Latin pop, one synth-pop about building software), and Studio, an app for music artists to manage their demos and get feedback.",
+        links: [
+            {
+                label: "The albums",
+                href: "/blog/green-martini-ai-generated-albums/",
+            },
+            { label: "The app", href: "/blog/green-martini-studio/" },
+        ],
+    },
+    {
+        name: "Tangara",
+        topic: "making",
+        text: "Things I design with Claude and OpenSCAD, and then 3D print: planes, a gearbox, a fractal tree.",
+        links: [
+            {
+                label: "How it works",
+                href: "/blog/claude-openscad-3d-printing/",
+            },
+            {
+                label: "Code",
+                href: "https://github.com/martinschaer/tangara",
+            },
+        ],
+    },
+];
+
+const background = [
+    {
+        when: "Now",
+        what: "SurrealDB",
+        text: "AI solutions engineer.",
+    },
+    {
+        when: "From 2023",
+        what: "Automata, United Kingdom",
+        text: "Robotics software for lab automation: motion control, and Python drivers for lab instruments.",
+    },
+    {
+        when: "2019–2023",
+        what: "Accenture, Costa Rica",
+        text: "Turned AI experiments into products, working with AI scientists and data engineers.",
+    },
+    {
+        when: "2018–2019",
+        what: "Freelance, Costa Rica",
+        text: "Full-stack web development.",
+    },
+    {
+        when: "2010–2017",
+        what: "Interaction, Costa Rica",
+        text: "Founded an advertising agency, and directed its web development. That's where my web design, UX and marketing come from.",
+    },
+    {
+        when: "Before",
+        what: "TEC Costa Rica",
+        text: "Computer science engineering.",
+    },
+];
+
+const site = Astro.site!;
+const url = new URL("/about/", site).href;
+---
+
+<Page
+    title={title}
+    description={description}
+    jsonLd={[
+        {
+            "@type": "ProfilePage",
+            "@id": `${url}#page`,
+            url,
+            name: title,
+            description,
+            mainEntity: { "@id": person(site)["@id"] },
+        },
+        person(site),
+    ]}
+>
+    <header>
+        <h1>Hi, I'm Martin</h1>
+        <p class="lede">
+            I'm an AI solutions engineer at{" "}
+            <a href="https://surrealdb.com">SurrealDB</a>. I help companies
+            adopt generative AI, with a focus on their data and how agents
+            access it.
+        </p>
+        <p>
+            That means a lot of demos, proofs of concept and integrations,
+            mostly around agent memory, knowledge graphs and retrieval. On my
+            own time I build products, and <a href="/blog/">write about</a> what
+            worked and what didn't.
+        </p>
+    </header>
+
+    <section>
+        <h2>What I'm building</h2>
+        <ul class="rows">
+            {
+                projects.map(({ name, topic, text, links }) => (
+                    <li style={`--topic: var(--topic-${topic})`}>
+                        <h3>{name}</h3>
+                        <div>
+                            <p>{text}</p>
+                            <p class="links">
+                                {links.map(({ label, href }) => (
+                                    <a href={href}>{label}</a>
+                                ))}
+                            </p>
+                        </div>
+                    </li>
+                ))
+            }
+        </ul>
+    </section>
+
+    <section>
+        <h2>How I got here</h2>
+        <ol class="rows">
+            {
+                background.map(({ when, what, text }) => (
+                    <li>
+                        <span class="when">{when}</span>
+                        <div>
+                            <h3>{what}</h3>
+                            <p>{text}</p>
+                        </div>
+                    </li>
+                ))
+            }
+        </ol>
+    </section>
+
+    <section>
+        <h2>For fun</h2>
+        <p>
+            Mostly things with wheels or wings. I build and fly FPV planes and
+            drones, race in simulators, and model cars in 3D. I also made{" "}
+            <a href="/game/">a racing game</a> that runs in your browser (there's
+            a leaderboard).
+        </p>
+        <figure>
+            <Image
+                src={render}
+                alt="Render of a white Formula 1 style car with schaerweb.com on its side, in a pale blue showroom"
+                widths={[400, 800, 1600]}
+                sizes="(max-width: 832px) 100vw, 800px"
+            />
+            <figcaption>One of my 3D renders.</figcaption>
+        </figure>
+    </section>
+
+    <section>
+        <h2>Find me on</h2>
+        <p class="links">
+            {
+                AUTHOR.profiles.map(({ label, url }) => (
+                    <a href={url} rel="me">
+                        {label}
+                    </a>
+                ))
+            }
+        </p>
+    </section>
+</Page>
+
+<style>
+    header {
+        margin: 1.5rem 0 0;
+    }
+    header p,
+    section > p {
+        max-width: 60ch;
+    }
+    h1 {
+        margin: 0 0 1rem;
+        font-size: clamp(2.5rem, 8vw, 3.5rem);
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+    }
+    .lede {
+        margin: 0 0 1rem;
+        font-size: 1.25rem;
+    }
+    section {
+        margin-top: 3.5rem;
+    }
+    h2 {
+        margin: 0 0 1rem;
+        font-size: 1.625rem;
+        line-height: 1.25;
+        letter-spacing: -0.015em;
+    }
+    h3 {
+        margin: 0;
+        font-size: 1.125rem;
+        line-height: 1.35;
+    }
+    .rows {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    .rows li {
+        display: grid;
+        grid-template-columns: 9rem minmax(0, 1fr);
+        gap: 0.25rem 1.5rem;
+        padding: 1.25rem 0;
+        border-top: 1px solid var(--line-color);
+    }
+    .rows p {
+        margin: 0;
+        max-width: 60ch;
+        color: var(--muted-color);
+    }
+    .rows li > h3 {
+        color: var(--topic);
+    }
+    .rows .links {
+        margin-top: 0.5rem;
+    }
+    .rows .links a {
+        color: var(--topic);
+    }
+    .when {
+        color: var(--muted-color);
+        line-height: 1.6;
+        font-variant-numeric: tabular-nums;
+    }
+    .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.25rem;
+        margin: 0;
+    }
+    a {
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.15em;
+    }
+    a:hover {
+        text-decoration-thickness: 2px;
+    }
+    figure {
+        margin: 1.5rem 0 0;
+    }
+    figure img {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--line-color);
+        border-radius: 12px;
+    }
+    figcaption {
+        margin-top: 0.5rem;
+        font-size: 0.875rem;
+        color: var(--muted-color);
+    }
+    @media (max-width: 600px) {
+        .rows li {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+</style>

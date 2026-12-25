@@ -17,7 +17,7 @@ export async function GET({ site }: APIContext) {
         ...(posts.length ? ["## Blog posts", "", ...posts, ""] : []),
         "## About",
         "",
-        `- [About ${SITE_TITLE}](${url("/about/")}): profiles`,
+        `- [About ${SITE_TITLE}](${url("/about/")}): current work, side projects, background and profiles`,
         "",
     ];
     return new Response(lines.join("\n"), {
